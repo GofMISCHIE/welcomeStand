@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Welcome Stand Generator</title>
+    <link rel="stylesheet" href="{% static 'css/generator.css' %}">
+</head>
+<body>
+
+    <h1>AI Welcome Stand Generator</h1>
+
+    <div class="chat-box">
+
+        {% if user_idea %}
+            <div class="chat-message user">
+                 {{ user_idea }}
+            </div>
+        {% endif %}
+
+        {% if image_url %}
+            <div class="chat-message bot">
+                <p>Here's your balloon design</p>
+                <img src="{{ image_url }}">
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="chat-message bot error">
+                 {{ error }}
+            </div>
+        {% endif %}
+
+        <p id="loading" class="loading">Generating your design, wait lang...</p>
+
+    </div>
+
+    <form method="POST" onsubmit="document.getElementById('loading').style.display='block'">
+        {% csrf_token %}
+        <div class="input-row">
+            <input type="text" name="idea" placeholder="Describe your Welcome Stand idea..." required>
+            <button type="submit">🡅</button>
+        </div>
+    </form>
+
+</body>
+</html>
